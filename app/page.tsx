@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { CSSProperties } from "react";
 
 export default function Home() {
   const [cartId, setCartId] = useState("");
@@ -37,7 +38,7 @@ export default function Home() {
   );
 }
 
-const styles = {
+const styles: { [key: string]: CSSProperties } = {
   container: {
     height: "100vh",
     display: "flex",
