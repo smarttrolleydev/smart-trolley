@@ -50,13 +50,14 @@ const styles: { [key: string]: CSSProperties } = {
     background: "#111827",
     padding: 30,
     borderRadius: 16,
-    width: 300,
+    width: 320,
     textAlign: "center",
     boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
   },
   title: {
     color: "white",
     marginBottom: 10,
+    fontSize: 24,
   },
   subtitle: {
     color: "#9ca3af",
@@ -69,6 +70,10 @@ const styles: { [key: string]: CSSProperties } = {
     borderRadius: 10,
     border: "none",
     marginBottom: 15,
+    background: "#1f2937",   // ✅ dark input background
+    color: "white",          // ✅ visible text
+    outline: "none",
+    fontSize: 14,
   },
   button: {
     width: "100%",
@@ -79,5 +84,6 @@ const styles: { [key: string]: CSSProperties } = {
     borderRadius: 10,
     cursor: "pointer",
     fontWeight: "bold",
+    fontSize: 15,
   },
 };

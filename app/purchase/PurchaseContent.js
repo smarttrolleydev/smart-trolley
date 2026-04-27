@@ -1,41 +1,64 @@
-"use client";
+return (
+  <div style={{
+    minHeight: "100vh",
+    background: "#0b0f19",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  }}>
+    <div style={{
+      background: "#111827",
+      padding: 30,
+      borderRadius: 16,
+      width: 350,
+      color: "white"
+    }}>
+      <h2 style={{ marginBottom: 10 }}>🛒 Cart: {cartId}</h2>
 
-import { useSearchParams, useRouter } from "next/navigation";
-import { useState } from "react";
-
-export default function PurchaseContent() {
-  const params = useSearchParams();
-  const router = useRouter();
-  const cartId = params.get("cart");
-
-  const [items, setItems] = useState([]);
-  const [total, setTotal] = useState(0);
-
-  const addItem = () => {
-    const newItem = "Product " + (items.length + 1);
-    setItems([...items, newItem]);
-    setTotal(total + 50);
-  };
-
-  const goToBill = () => {
-    router.push("/bill?total=" + total);
-  };
-
-  return (
-    <div style={{ padding: 20 }}>
-      <h2>Cart ID: {cartId}</h2>
-
-      <h3>Items:</h3>
-      {items.map((item, index) => (
-        <p key={index}>{item}</p>
-      ))}
+      <h3>Items</h3>
+      <div style={{ marginBottom: 15 }}>
+        {items.length === 0 ? (
+          <p style={{ color: "#9ca3af" }}>No items yet</p>
+        ) : (
+          items.map((item, index) => (
+            <p key={index}>• {item}</p>
+          ))
+        )}
+      </div>
 
       <h3>Total: ₹{total}</h3>
 
-      <button onClick={addItem}>Simulate Scan</button>
-      <br /><br />
+      <button
+        onClick={addItem}
+        style={{
+          width: "100%",
+          padding: 12,
+          marginTop: 10,
+          borderRadius: 10,
+          border: "none",
+          background: "#3b82f6",
+          color: "white",
+          cursor: "pointer"
+        }}
+      >
+        Simulate Scan
+      </button>
 
-      <button onClick={goToBill}>Proceed to Payment</button>
+      <button
+        onClick={goToBill}
+        style={{
+          width: "100%",
+          padding: 12,
+          marginTop: 10,
+          borderRadius: 10,
+          border: "none",
+          background: "#22c55e",
+          color: "white",
+          cursor: "pointer"
+        }}
+      >
+        Proceed to Payment
+      </button>
     </div>
-  );
-}
+  </div>
+);
