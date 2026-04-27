@@ -1,0 +1,23 @@
+
+1.	Processor – Intel Core i3 / AMD Ryzen 3 or higher
+
+
+2.	RAM – Minimum 4 GB (8 GB recommended)
+
+
+3.	Storage – 500 MB free disk space or more
+
+
+4.	Microphone – Built-in or external microphone for speech input
+
+
+5.	Speakers / Headphones – For audio output
+
+
+6.	Display – Minimum 14-inch monitor
+
+
+7.	Keyboard and Mouse – For basic input operations
+
+
+8.	Internet Connection – Required for online features (Wikipedia search, gTTS)
