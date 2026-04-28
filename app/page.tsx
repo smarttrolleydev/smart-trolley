@@ -6,15 +6,22 @@ import { CSSProperties } from "react";
 
 export default function Home() {
   const [cartId, setCartId] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleConnect = () => {
     if (!cartId.trim()) {
-      alert("Enter Cart ID");
+      setError("Please enter Cart ID");
       return;
     }
 
-    router.push(`/purchase?cart=${cartId}`);
+    setError("");
+    setLoading(true);
+
+    setTimeout(() => {
+      router.push(`/purchase?cart=${cartId}`);
+    }, 500);
   };
 
   return (
@@ -28,10 +35,19 @@ export default function Home() {
           onChange={(e) => setCartId(e.target.value)}
           placeholder="Enter Cart ID"
           style={styles.input}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") handleConnect();
+          }}
         />
 
-        <button onClick={handleConnect} style={styles.button}>
-          Connect Cart
+        {error && <p style={styles.error}>{error}</p>}
+
+        <button
+          onClick={handleConnect}
+          style={styles.button}
+          disabled={loading}
+        >
+          {loading ? "Connecting..." : "Connect Cart"}
         </button>
       </div>
     </div>
@@ -44,7 +60,6 @@ const styles: { [key: string]: CSSProperties } = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    background: "#0b0f19",
   },
   card: {
     background: "#111827",
@@ -69,11 +84,16 @@ const styles: { [key: string]: CSSProperties } = {
     padding: 12,
     borderRadius: 10,
     border: "none",
-    marginBottom: 15,
-    background: "#1f2937",   // ✅ dark input background
-    color: "white",          // ✅ visible text
+    marginBottom: 10,
+    background: "#1f2937",
+    color: "white",
     outline: "none",
     fontSize: 14,
+  },
+  error: {
+    color: "#ef4444",
+    fontSize: 12,
+    marginBottom: 10,
   },
   button: {
     width: "100%",

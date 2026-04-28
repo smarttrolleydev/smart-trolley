@@ -1,29 +1,30 @@
 export async function GET() {
-
-  const TOKEN = "mp1D_AZD6PVfucyVJsRIhbmKBb3LWSIO";
-
-  const urls = [
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V0`,
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V1`,
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V4`,
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V5`,
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V6`,
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V7`,
-    `https://blynk.cloud/external/api/get?token=${TOKEN}&V8`
-  ];
-
   try {
-    const responses = await Promise.all(urls.map(url => fetch(url)));
+    const TOKEN = "mp1D_AZD6PVfucyVJsRIhbmKBb3LWSIO";
 
-    const data = await Promise.all(responses.map(res => res.text()));
+    const [v0, v4, v5, v6, v7, v8] = await Promise.all([
+      fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V0`).then(r => r.text()),
+      fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V4`).then(r => r.text()),
+      fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V5`).then(r => r.text()),
+      fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V6`).then(r => r.text()),
+      fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V7`).then(r => r.text()),
+      fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V8`).then(r => r.text()),
+    ]);
+
+    const items = [v4, v5, v6, v7, v8]
+      .map(i => i.replace(/"/g, "").trim())
+      .filter(i => i && i !== "0");
 
     return Response.json({
-      total: data[0],
-      product: data[1],
-      items: data.slice(2)
+      total: Number(v0) || 0,
+      items
     });
 
-  } catch (error) {
-    return Response.json({ error: "Failed to fetch" });
+  } catch (err) {
+    return Response.json({
+      total: 0,
+      items: [],
+      error: err.message
+    });
   }
 }
